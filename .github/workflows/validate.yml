@@ -1,0 +1,14 @@
+name: Validate
+on:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 scripts/validate.py --base origin/${{ github.base_ref }}
+      - name: Index is up to date
+        run: |
+          python3 scripts/build_index.py
+          git diff --exit-code -- index.json README.md || { echo "::error::Run python3 scripts/build_index.py and commit the result"; exit 1; }

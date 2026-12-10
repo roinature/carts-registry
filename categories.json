@@ -1,0 +1,9 @@
+[
+  {"id": "games", "name": "Games", "description": "Playable web games."},
+  {"id": "books", "name": "Books", "description": "Readers for texts and books."},
+  {"id": "plays", "name": "Plays", "description": "Stage plays and interactive theatre."},
+  {"id": "anime", "name": "Anime shorts", "description": "Animated story carts."},
+  {"id": "music", "name": "Music", "description": "Tapes and albums."},
+  {"id": "tools", "name": "Tools", "description": "Utilities and toys."},
+  {"id": "other", "name": "Other", "description": "Everything else."}
+]

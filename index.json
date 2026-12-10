@@ -1,0 +1,247 @@
+{
+  "categories": [
+    {
+      "id": "games",
+      "name": "Games",
+      "description": "Playable web games."
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "description": "Readers for texts and books."
+    },
+    {
+      "id": "plays",
+      "name": "Plays",
+      "description": "Stage plays and interactive theatre."
+    },
+    {
+      "id": "anime",
+      "name": "Anime shorts",
+      "description": "Animated story carts."
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "description": "Tapes and albums."
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "description": "Utilities and toys."
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "description": "Everything else."
+    }
+  ],
+  "carts": [
+    {
+      "id": "before-the-star-goes-out",
+      "title": "Before the Star Goes Out",
+      "version": "1.0.0",
+      "author": "roinature",
+      "kind": "game",
+      "category": "anime",
+      "tags": [
+        "story"
+      ],
+      "description": "An anime short story.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 1878767,
+      "path": "carts/before-the-star-goes-out/before-the-star-goes-out.cart.png"
+    },
+    {
+      "id": "bible-kjv",
+      "title": "Bible",
+      "version": "1.1.0",
+      "author": "Bible",
+      "kind": "game",
+      "category": "books",
+      "tags": [
+        "scripture"
+      ],
+      "description": "King James Bible reader.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 3334341,
+      "path": "carts/bible-kjv/bible-kjv.cart.png"
+    },
+    {
+      "id": "drug-lord-tycoon",
+      "title": "Drug Lord Tycoon",
+      "version": "1.0.0",
+      "author": "",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "tycoon"
+      ],
+      "description": "A tycoon management game.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 3488666,
+      "path": "carts/drug-lord-tycoon/drug-lord-tycoon.cart.png"
+    },
+    {
+      "id": "lantern-drift",
+      "title": "Lantern Drift",
+      "version": "1.0.0",
+      "author": "lantern-drift",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "atmospheric"
+      ],
+      "description": "Drift through the dark by lantern light.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 180786,
+      "path": "carts/lantern-drift/lantern-drift.cart.png"
+    },
+    {
+      "id": "paper-theatre",
+      "title": "Paper Theatre",
+      "version": "1.1.0",
+      "author": "roinature",
+      "kind": "game",
+      "category": "plays",
+      "tags": [
+        "shakespeare"
+      ],
+      "description": "The shared Paper Theatre engine for Shakespeare plays.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 2104367,
+      "path": "carts/paper-theatre/paper-theatre.cart.png"
+    },
+    {
+      "id": "paper-theatre-hamlet",
+      "title": "Hamlet \u00b7 Paper Theatre",
+      "version": "1.0.2",
+      "author": "roinature",
+      "kind": "game",
+      "category": "plays",
+      "tags": [
+        "shakespeare"
+      ],
+      "description": "Hamlet as paper theatre.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 2371769,
+      "path": "carts/paper-theatre-hamlet/paper-theatre-hamlet.cart.png"
+    },
+    {
+      "id": "paper-theatre-macbeth",
+      "title": "Macbeth \u00b7 Paper Theatre",
+      "version": "1.0.0",
+      "author": "roinature",
+      "kind": "game",
+      "category": "plays",
+      "tags": [
+        "shakespeare"
+      ],
+      "description": "Macbeth as paper theatre.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 2324031,
+      "path": "carts/paper-theatre-macbeth/paper-theatre-macbeth.cart.png"
+    },
+    {
+      "id": "quran-reader",
+      "title": "Quran",
+      "version": "1.1.0",
+      "author": "Quran",
+      "kind": "game",
+      "category": "books",
+      "tags": [
+        "scripture"
+      ],
+      "description": "Quran reader.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 1280411,
+      "path": "carts/quran-reader/quran-reader.cart.png"
+    },
+    {
+      "id": "steel-duel",
+      "title": "Steel Duel",
+      "version": "1.1.0",
+      "author": "steel-duel",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "arcade"
+      ],
+      "description": "A one-on-one duel game.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 79635,
+      "path": "carts/steel-duel/steel-duel.cart.png"
+    },
+    {
+      "id": "underfoot",
+      "title": "Underfoot",
+      "version": "1.1.1",
+      "author": "babylon-sample-game",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "3d",
+        "exploration"
+      ],
+      "description": "Explore a 3D world on foot.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 2773304,
+      "path": "carts/underfoot/underfoot.cart.png"
+    },
+    {
+      "id": "void-raiders",
+      "title": "Void Raiders",
+      "version": "1.2.0",
+      "author": "void-raiders",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "arcade",
+        "shooter"
+      ],
+      "description": "Arcade space shooter.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 105514,
+      "path": "carts/void-raiders/void-raiders.cart.png"
+    },
+    {
+      "id": "what-the-dust-keeps",
+      "title": "What the Dust Keeps",
+      "version": "0.1.0",
+      "author": "",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "story"
+      ],
+      "description": "A story-driven game, work in progress.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 580374,
+      "path": "carts/what-the-dust-keeps/what-the-dust-keeps.cart.png"
+    }
+  ]
+}
