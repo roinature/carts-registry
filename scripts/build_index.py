@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate index.json and the catalog section of README.md from carts/*."""
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -31,9 +31,10 @@ def main():
             "license": e.get("license", ""),
             "locked": info["locked"],
             "size": info["size"],
+            "sha256": hashlib.sha256((d / f"{d.name}.cart.png").read_bytes()).hexdigest(),
             "path": f"carts/{d.name}/{d.name}.cart.png",
         })
-    (ROOT / "index.json").write_text(json.dumps({"categories": cats, "carts": items}, indent=2) + "\n")
+    (ROOT / "index.json").write_text(json.dumps({"registry": json.loads((ROOT / "registry.json").read_text()), "categories": cats, "carts": items}, indent=2) + "\n")
 
     lines = []
     for c in cats:

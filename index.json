@@ -1,4 +1,9 @@
 {
+  "registry": {
+    "schema": 1,
+    "name": "Cartology Registry",
+    "description": "Carts made by roinature and contributors."
+  },
   "categories": [
     {
       "id": "games",
@@ -52,6 +57,7 @@
       "license": "",
       "locked": false,
       "size": 1878767,
+      "sha256": "4df65970db45322a5307ae9a014a5c468bf3b362c86569848c096a40746835e7",
       "path": "carts/before-the-star-goes-out/before-the-star-goes-out.cart.png"
     },
     {
@@ -69,6 +75,7 @@
       "license": "",
       "locked": false,
       "size": 3334341,
+      "sha256": "b2b807af6d9bdf2cd911cee9430fd2ccaed963edb30f6b6430a8dea097389977",
       "path": "carts/bible-kjv/bible-kjv.cart.png"
     },
     {
@@ -86,6 +93,7 @@
       "license": "",
       "locked": false,
       "size": 3488666,
+      "sha256": "348b07bce638e8812fac75ccca6299a30f3bac2892a8ef6833ee34eaf1e520f6",
       "path": "carts/drug-lord-tycoon/drug-lord-tycoon.cart.png"
     },
     {
@@ -103,6 +111,7 @@
       "license": "",
       "locked": false,
       "size": 180786,
+      "sha256": "5fbae9e94d38760757f5d5d90fb90693380fc7ad9399ae07f58eea2d1f2d0c7b",
       "path": "carts/lantern-drift/lantern-drift.cart.png"
     },
     {
@@ -120,6 +129,7 @@
       "license": "",
       "locked": false,
       "size": 2104367,
+      "sha256": "794919aa2a31712e9d86a30c1e273d56e5a4cee9b17ffa0a79219909218d0151",
       "path": "carts/paper-theatre/paper-theatre.cart.png"
     },
     {
@@ -137,6 +147,7 @@
       "license": "",
       "locked": false,
       "size": 2371769,
+      "sha256": "c5b781eed6d34de433c351bdb7fa6e771319d23d027d57dc299544eae6040893",
       "path": "carts/paper-theatre-hamlet/paper-theatre-hamlet.cart.png"
     },
     {
@@ -154,6 +165,7 @@
       "license": "",
       "locked": false,
       "size": 2324031,
+      "sha256": "e94f91b275bed15cb0cac5ca97fbd5ca66e2c9d092affda6e958e15b28f7852d",
       "path": "carts/paper-theatre-macbeth/paper-theatre-macbeth.cart.png"
     },
     {
@@ -171,6 +183,7 @@
       "license": "",
       "locked": false,
       "size": 1280411,
+      "sha256": "e1645140f2ea82960b6fef12f22ea10f8c6689cd10834b0a07ca65f1bf28b604",
       "path": "carts/quran-reader/quran-reader.cart.png"
     },
     {
@@ -188,6 +201,7 @@
       "license": "",
       "locked": false,
       "size": 79635,
+      "sha256": "3851dc2b2d149aeaaf4164ed1ed16913a64fefb5bec64900f49cf897a4ade98d",
       "path": "carts/steel-duel/steel-duel.cart.png"
     },
     {
@@ -206,6 +220,7 @@
       "license": "",
       "locked": false,
       "size": 2773304,
+      "sha256": "c1cbb2631280d3dc4ac0a1c7d508c4e4a3bc1073dce4c187cd0b0d471c4fbb26",
       "path": "carts/underfoot/underfoot.cart.png"
     },
     {
@@ -224,6 +239,7 @@
       "license": "",
       "locked": false,
       "size": 105514,
+      "sha256": "7d88c6bdd4b4c87746c91cc77f95d8d219be0851fc158e0e2e2e2512ffbf0f7b",
       "path": "carts/void-raiders/void-raiders.cart.png"
     },
     {
@@ -241,6 +257,7 @@
       "license": "",
       "locked": false,
       "size": 580374,
+      "sha256": "84dad7329d871e7000f86c81d59f1d541c1c54ead05ba1fd3720c9c8b41c9a03",
       "path": "carts/what-the-dust-keeps/what-the-dust-keeps.cart.png"
     }
   ]

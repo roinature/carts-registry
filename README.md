@@ -64,3 +64,9 @@ scripts/                   validate.py, add_cart.py, build_index.py (Python 3, n
 ```
 
 Title, version and author come from the cart itself, so there is one source of truth.
+
+## Use it from Cart Launcher
+
+In Cart Launcher open **Browse**; this registry is there by default. Any repo laid out like this one
+(or any site serving an `index.json` in the format above) can be added as another registry with
+**Add registry**: paste `owner/repo` or the address of its `index.json`.
