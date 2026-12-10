@@ -1,7 +1,24 @@
 # Carts Registry
 
-The catalog of [pngcart](https://github.com/roinature/pngcart) carts: web games, books, plays, anime
-shorts and more, each packed into a single `.cart.png`. Download one and open it in Cart Launcher.
+The catalog of pngcart carts: web games, books, plays, anime shorts and more, each packed into a
+single `.cart.png`. Download one and open it in Cart Launcher.
+
+**Play in your browser: [roinature.github.io/carts-registry](https://roinature.github.io/carts-registry/)**,
+the web launcher, with this catalog under **Browse**.
+
+## Get Cart Launcher
+
+The desktop and Android apps are on the [releases page](https://github.com/roinature/carts-registry/releases/latest):
+
+- **macOS** (12 or later): `CartLauncher-<version>-macos-universal.zip`. The app is not notarized, so
+  macOS blocks the first launch: open it once, then choose **Open Anyway** in System Settings >
+  Privacy & Security.
+- **Windows** (64-bit): the installer or the portable exe. They are not code signed, so SmartScreen
+  warns on first run.
+- **Linux** (x86-64, needs GTK 4.14 and WebKitGTK 6.0): AppImage, deb, rpm, Arch package or plain binary.
+- **Android** (11 or later): the APK, or scan this with the phone's camera:
+
+  <img src="docs/android-qr.png" alt="QR code for the Android APK download" width="180">
 
 Want to add yours? Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
 
@@ -65,8 +82,16 @@ scripts/                   validate.py, add_cart.py, build_index.py (Python 3, n
 
 Title, version and author come from the cart itself, so there is one source of truth.
 
+## The site
+
+`.github/workflows/pages.yml` publishes everything with GitHub Pages: the web launcher at the root,
+`index.json` and `carts/` next to it. The launcher is built from the Cart Launcher sources, which
+push each build to the `launcher` branch (replaced every time, never edited by hand) and ask this
+repository to deploy. A merge to `main` deploys too, so a new cart is on the site minutes later.
+
 ## Use it from Cart Launcher
 
-In Cart Launcher open **Browse**; this registry is there by default. Any repo laid out like this one
+In Cart Launcher open **Browse**; this registry is there by default, read from
+`https://roinature.github.io/carts-registry/index.json`. Any repo laid out like this one
 (or any site serving an `index.json` in the format above) can be added as another registry with
 **Add registry**: paste `owner/repo` or the address of its `index.json`.
