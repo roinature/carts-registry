@@ -26,3 +26,5 @@
 ## New category
 
 Add it to `categories.json` in the same PR and say why.
+
+If CI says the index is out of date, run `python3 scripts/build_index.py` and commit `index.json` and `README.md`.
