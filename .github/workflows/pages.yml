@@ -1,0 +1,84 @@
+name: Pages
+
+# Publishes the registry with GitHub Pages, at https://roinature.github.io/carts-registry/:
+#
+#   /                      the web launcher, from the `launcher` branch
+#   /index.json            the catalog, with registry.json and categories.json
+#   /carts/<id>/...        the carts
+#
+# The launcher is built in the (private) pngcart repository, whose web workflow
+# replaces the `launcher` branch with the new build and then sends a
+# `launcher-updated` dispatch here. A push to main (a new or updated cart)
+# publishes too, with the launcher already on the `launcher` branch.
+#
+# Once, in Settings > Pages, set "Source" to "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [launcher-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer one waits for the one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: registry
+
+      - name: Get the launcher
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY.git" launcher >/dev/null; then
+            git clone --depth 1 --branch launcher "https://github.com/$GITHUB_REPOSITORY.git" launcher
+          else
+            echo "::warning::There is no launcher branch yet, so the site has only the registry"
+            mkdir launcher
+          fi
+
+      - name: Assemble the site
+        run: |
+          mkdir site
+          # The launcher at the root, without the branch's own git files.
+          rsync -a --exclude .git --exclude README.md launcher/ site/
+          # The registry next to it. Paths in index.json are relative to it.
+          cp registry/index.json registry/registry.json registry/categories.json site/
+          rsync -a registry/carts site/
+          # Serve files as they are (no Jekyll), including ones starting with _.
+          touch site/.nojekyll
+          if [ ! -f site/index.html ]; then
+            printf '<!DOCTYPE html><meta charset="utf-8"><title>Cartology Registry</title><p><a href="https://github.com/%s">Cartology Registry</a>: <a href="index.json">index.json</a></p>\n' "$GITHUB_REPOSITORY" > site/index.html
+          fi
+          du -sh site
+          ls site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
