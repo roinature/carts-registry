@@ -1,0 +1,11 @@
+{
+  "category": "games",
+  "description": "A browser flight simulator with real physics, nine aircraft, a working cockpit and live weather over real terrain. By Lionel Mora.",
+  "tags": [
+    "simulator",
+    "flight",
+    "3d"
+  ],
+  "license": "MIT",
+  "added": "2026-12-11"
+}

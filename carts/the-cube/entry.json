@@ -1,0 +1,11 @@
+{
+  "category": "games",
+  "description": "A 3D twisty-puzzle cube game by Boris Sehovac.",
+  "tags": [
+    "puzzle",
+    "3d"
+  ],
+  "source": "https://codepen.io/bsehovac/pen/EMyWVv",
+  "license": "MIT",
+  "added": "2026-12-11"
+}

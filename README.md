@@ -32,9 +32,13 @@ _Playable web games._
 
 | Cart | Version | Size | Description |
 |---|---|---|---|
+| [Cayley Flight Simulator](carts/cayley/cayley.cart.png) | 0.1.0 | 2.3 MB | A browser flight simulator with real physics, nine aircraft, a working cockpit and live weather over real terrain. By Lionel Mora. |
 | [Drug Lord Tycoon](carts/drug-lord-tycoon/drug-lord-tycoon.cart.png) | 1.0.0 | 3.3 MB | A tycoon management game. |
 | [Lantern Drift](carts/lantern-drift/lantern-drift.cart.png) | 1.0.0 | 0.2 MB | Drift through the dark by lantern light. |
+| [Crimson Comet](carts/rollercoaster/rollercoaster.cart.png) | 1.0.0 | 1.8 MB | Ride a steel rollercoaster from the front seat: lift hill, loop, corkscrew, tunnel and lake. |
+| [Last Call at the Seashell Palms](carts/seashell-palms/seashell-palms.cart.png) | 1.0.0 | 0.1 MB | A comedy point-and-type adventure in 16-colour pixel art. Get washed-up crooner Vic Valentine onstage by midnight. |
 | [Steel Duel](carts/steel-duel/steel-duel.cart.png) | 1.1.0 | 0.1 MB | A one-on-one duel game. |
+| [The Cube](carts/the-cube/the-cube.cart.png) | 1.0.0 | 0.3 MB | A 3D twisty-puzzle cube game by Boris Sehovac. |
 | [Underfoot](carts/underfoot/underfoot.cart.png) | 1.1.1 | 2.6 MB | Explore a 3D world on foot. |
 | [Void Raiders](carts/void-raiders/void-raiders.cart.png) | 1.2.0 | 0.1 MB | Arcade space shooter. |
 | [What the Dust Keeps](carts/what-the-dust-keeps/what-the-dust-keeps.cart.png) | 0.1.0 | 0.6 MB | A story-driven game, work in progress. |

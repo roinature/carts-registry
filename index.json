@@ -79,6 +79,26 @@
       "path": "carts/bible-kjv/bible-kjv.cart.png"
     },
     {
+      "id": "cayley",
+      "title": "Cayley Flight Simulator",
+      "version": "0.1.0",
+      "author": "Laura Mionel",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "simulator",
+        "flight",
+        "3d"
+      ],
+      "description": "A browser flight simulator with real physics, nine aircraft, a working cockpit and live weather over real terrain. By Lionel Mora.",
+      "source": "",
+      "license": "MIT",
+      "locked": false,
+      "size": 2412535,
+      "sha256": "720e3551c641b30d5eb9d212e39fb0659d952bc80206425c0a86e5587dbca66a",
+      "path": "carts/cayley/cayley.cart.png"
+    },
+    {
       "id": "drug-lord-tycoon",
       "title": "Drug Lord Tycoon",
       "version": "1.0.0",
@@ -187,6 +207,45 @@
       "path": "carts/quran-reader/quran-reader.cart.png"
     },
     {
+      "id": "rollercoaster",
+      "title": "Crimson Comet",
+      "version": "1.0.0",
+      "author": "StarKnightt",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "3d",
+        "ride"
+      ],
+      "description": "Ride a steel rollercoaster from the front seat: lift hill, loop, corkscrew, tunnel and lake.",
+      "source": "",
+      "license": "MIT",
+      "locked": false,
+      "size": 1911593,
+      "sha256": "5cfca413169e79f28da6f16e876dd07d041cec949171bd0564a90a03530f279a",
+      "path": "carts/rollercoaster/rollercoaster.cart.png"
+    },
+    {
+      "id": "seashell-palms",
+      "title": "Last Call at the Seashell Palms",
+      "version": "1.0.0",
+      "author": "seashell-palms",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "adventure",
+        "pixel",
+        "comedy"
+      ],
+      "description": "A comedy point-and-type adventure in 16-colour pixel art. Get washed-up crooner Vic Valentine onstage by midnight.",
+      "source": "",
+      "license": "",
+      "locked": false,
+      "size": 114912,
+      "sha256": "6a1572750bcf357899e359c2ac84df3f4601a63272c84c800f57092872a1da4c",
+      "path": "carts/seashell-palms/seashell-palms.cart.png"
+    },
+    {
       "id": "steel-duel",
       "title": "Steel Duel",
       "version": "1.1.0",
@@ -203,6 +262,25 @@
       "size": 79635,
       "sha256": "3851dc2b2d149aeaaf4164ed1ed16913a64fefb5bec64900f49cf897a4ade98d",
       "path": "carts/steel-duel/steel-duel.cart.png"
+    },
+    {
+      "id": "the-cube",
+      "title": "The Cube",
+      "version": "1.0.0",
+      "author": "Boris Sehovac",
+      "kind": "game",
+      "category": "games",
+      "tags": [
+        "puzzle",
+        "3d"
+      ],
+      "description": "A 3D twisty-puzzle cube game by Boris Sehovac.",
+      "source": "https://codepen.io/bsehovac/pen/EMyWVv",
+      "license": "MIT",
+      "locked": false,
+      "size": 324372,
+      "sha256": "42c6108c4ded5330a23b9c3a0b6b907438c5f937ffcaf187de781b9272e628da",
+      "path": "carts/the-cube/the-cube.cart.png"
     },
     {
       "id": "underfoot",
