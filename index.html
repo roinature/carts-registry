@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cart Launcher</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/main-DrtL12I4.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-C1gves67.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4"/><rect x="9" y="7" width="14" height="10" rx="2" class="win"/><rect x="9" y="21" width="5" height="4" rx="1" class="pin"/><rect x="18" y="21" width="5" height="4" rx="1" class="pin"/></svg>
+    <h1>Carts</h1>
+    <span class="count" id="count"></span>
+    <span class="ver" id="appVersion" title="Cart Launcher version"></span>
+  </div>
+  <nav class="main-nav" aria-label="Main screens">
+    <button type="button" class="link" id="libraryView" aria-pressed="true">Library</button>
+    <button type="button" class="link" id="browseView" aria-pressed="false" hidden>Browse</button>
+    <button type="button" class="link" id="vaultView" aria-pressed="false">Vault <span id="vaultCount"></span></button>
+  </nav>
+  <div class="actions">
+    <button class="ghost icon" id="soundBtn" aria-label="Sound" title="Sound">♪</button>
+    <button class="ghost" id="addBtn">Add existing cart…</button>
+    <button id="newBtn">New cart</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="aura" id="aura" aria-hidden="true"></div>
+
+  <aside class="keyring" id="keyring" hidden aria-label="Key carts">
+    <h3>Keys</h3>
+    <div class="keylist" id="keyList" role="list"></div>
+    <div class="menu" id="keyMenu" hidden>
+      <button data-act="reveal">Show in Finder</button>
+      <button data-act="download">Download cart file</button>
+      <button data-act="remove">Remove from library</button>
+    </div>
+  </aside>
+
+  <div class="rack" id="rack" hidden>
+    <div class="shelf" id="shelf" role="list" aria-label="Carts"></div>
+  </div>
+  <section class="empty" id="empty" hidden>
+    <h2>No carts yet</h2>
+    <p id="emptyText">Pack an app, music, or photos into a cart. Each cart is a PNG image that carries its media.</p>
+    <button id="emptyNew">Create a cart</button>
+  </section>
+
+  <div class="dock">
+    <div class="info" id="info" aria-live="polite" hidden>
+      <h2 id="iTitle"></h2>
+      <p id="iSub"></p>
+      <p class="err" id="iErr" hidden></p>
+      <p class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> browse <kbd>↵</kbd> play<br><kbd>↑</kbd><kbd>↓</kbd> player <span id="spaceKey" hidden><kbd>␣</kbd> pause</span></p>
+    </div>
+
+    <div class="console" id="console" data-state="off">
+      <div class="shell back" aria-hidden="true"></div>
+      <img class="player-art" id="playerArt" alt="" hidden>
+      <div class="keybay" id="keybay" aria-hidden="true"></div>
+      <div class="keyslot" aria-hidden="true"></div>
+      <div class="bay" id="bay"></div>
+      <div class="spark" id="spark" aria-hidden="true"></div>
+      <div class="shell front" aria-hidden="true"></div>
+      <div class="album-book" id="albumBook" aria-hidden="true" hidden>
+        <div class="book-right"><img id="bookPhoto" alt=""></div>
+        <div class="book-leaf">
+          <div class="book-cover"><img id="bookCover" alt=""></div>
+          <div class="book-left"><span class="book-rule"></span><strong id="bookTitle"></strong><span id="bookCount"></span><span class="book-rule"></span></div>
+        </div>
+        <div class="book-spine"></div>
+      </div>
+      <div class="deck" id="deck">
+        <div class="lcd" id="lcd">
+          <span class="l1"><span id="lcdNo"></span><span id="lcdTime"></span></span>
+          <span class="l2" id="lcdTitle"></span>
+        </div>
+        <input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="Position in the track" disabled>
+        <div class="tkeys" role="group" aria-label="Deck">
+          <button id="tPrev" aria-label="Previous track" title="Previous track" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2.500v12H3zM17 4v12L7 10z"/></svg></button>
+          <button id="tPlay" aria-label="Play" title="Play or pause (Space)" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path id="tPlayIcon" d="M6 4l10 6-10 6z"/></svg></button>
+          <button id="tNext" aria-label="Next track" title="Next track" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.500 4H17v12h-2.500zM3 4v12l10-6z"/></svg></button>
+          <button id="tEject" aria-label="Eject" title="Eject" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4l7 8H3zM3 14h14v2.500H3z"/></svg></button>
+        </div>
+      </div>
+      <div class="picker">
+        <button class="link" id="prevCon" aria-label="Previous player">‹</button>
+        <span class="con-name" id="conName" aria-live="polite"></span>
+        <span class="dots" id="conDots" aria-hidden="true"></span>
+        <button class="link" id="nextCon" aria-label="Next player">›</button>
+      </div>
+    </div>
+
+    <div class="acts" id="acts" hidden>
+      <button id="playBtn">Play</button>
+      <div class="row">
+        <button class="ghost" id="updBtn">Update</button>
+        <button class="ghost icon" id="menuBtn" aria-label="More">⋯</button>
+        <div class="menu" id="menu" hidden>
+          <button data-act="reveal">Show in Finder</button>
+          <button data-act="download">Download cart file</button>
+          <button data-act="copyLink" hidden>Copy play link</button>
+          <button data-act="revealSrc">Show app folder</button>
+          <button data-act="remove">Remove from library</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="vault" id="vault" hidden>
+  <section class="vault-hero" aria-labelledby="vaultTitle">
+    <div class="vault-door" aria-hidden="true">
+      <div class="vault-ring"><div class="vault-wheel"><span></span><span></span><span></span><span></span><i></i></div></div>
+      <div class="vault-hinge top"></div><div class="vault-hinge bottom"></div>
+    </div>
+    <div class="vault-hero-copy">
+      <p class="vault-eyebrow">PNGCART / KEYS</p>
+      <h1 id="vaultTitle">Key vault</h1>
+      <p>Keep the key carts that open your locked carts. Anyone with a copy of a key cart can use it, so save a backup you trust.</p>
+    </div>
+  </section>
+  <div class="vault-work">
+    <section class="vault-panel vault-create" aria-labelledby="vaultCreateTitle">
+      <div class="vault-panel-head"><span class="vault-index">01</span><div><h2 id="vaultCreateTitle">Create a key</h2><p>One key can unlock a whole collection of carts.</p></div></div>
+      <form id="vaultCreateForm" class="vault-create-grid">
+        <label for="vaultKeyName">Key name</label>
+        <label for="vaultKeyPin">PIN <span>optional</span></label>
+        <span></span>
+        <input id="vaultKeyName" required autocomplete="off" spellcheck="false" placeholder="For example, Season pass">
+        <input id="vaultKeyPin" class="pin-input" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="4–6 digits">
+        <button id="vaultCreateBtn" type="submit">Create key cart</button>
+      </form>
+      <div class="vault-guard">
+        <label class="check"><input type="checkbox" id="vaultKeyDevice"> Pair with a device <span>optional</span></label>
+        <label class="check"><input type="checkbox" id="vaultKeyRotate" disabled> New device code after every use</label>
+      </div>
+      <p class="hint vault-pin-hint">With a PIN, the key asks for it each time it opens a cart. Paired with a device, it also needs a code from your phone each time, so a copy of the file opens nothing without it. With a new code after every use, a code works once, and older copies of the key stop opening it. Each is optional. A forgotten PIN or a lost device can't be recovered.</p>
+      <p class="vault-status" id="vaultStatus" role="status"></p>
+    </section>
+    <section class="vault-panel vault-storage" aria-labelledby="vaultStorageTitle">
+      <div class="vault-panel-head"><span class="vault-index">02</span><div><h2 id="vaultStorageTitle">Stored keys <span id="vaultStoredCount"></span></h2><p>Use a key in the player, save a copy, or remove it from this library.</p></div></div>
+      <div class="vault-list" id="vaultList" role="list"></div>
+      <div class="vault-empty" id="vaultEmpty" hidden><span aria-hidden="true">◇</span><strong>No keys in the vault</strong><p>Create a key above, or add a key cart you already have.</p></div>
+      <button type="button" class="ghost vault-import" id="vaultImport">Add an existing key cart…</button>
+    </section>
+    <section class="vault-panel vault-device" id="vaultDevice" aria-labelledby="vaultDeviceTitle" hidden>
+      <div class="vault-panel-head"><span class="vault-index">03</span><div><h2 id="vaultDeviceTitle">Key device</h2><p>Turn your phone into the device that approves paired keys.</p></div></div>
+      <div class="vault-device-body">
+        <figure class="qr" id="vaultDeviceQR"></figure>
+        <div>
+          <p>Scan this with your phone's camera to open the key device page, or go to<br><a id="vaultDeviceLink" target="_blank" rel="noopener"></a></p>
+          <p class="hint">On the page, tap to make the phone a key device, then copy its pairing code into the launcher when you pair a key. On an iPhone, add the page to the Home Screen and open it from there, so Safari keeps the device's key.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main class="browse" id="browse" hidden>
+  <div class="browse-head">
+    <div class="reg-tabs" id="regTabs" role="tablist" aria-label="Registries"></div>
+    <button type="button" class="ghost" id="regAdd">Add registry…</button>
+  </div>
+  <div class="browse-tools">
+    <input id="browseSearch" type="search" placeholder="Search carts" autocomplete="off" spellcheck="false" aria-label="Search carts">
+    <select id="browseCat" aria-label="Category"></select>
+    <button type="button" class="ghost" id="browseReload" title="Fetch the registry again">Refresh</button>
+    <button type="button" class="ghost" id="regRemove">Remove registry</button>
+  </div>
+  <p class="browse-about" id="browseAbout"></p>
+  <div class="browse-grid" id="browseGrid" role="list"></div>
+  <div class="vault-empty" id="browseEmpty" hidden><span aria-hidden="true">◇</span><strong id="browseEmptyTitle"></strong><p id="browseEmptyText"></p></div>
+</main>
+
+<dialog id="pack">
+  <form method="dialog" id="packForm" novalidate>
+    <header>
+      <h2 id="packTitle">New cart</h2>
+      <p id="packSub">Pack a JavaScript app, music, or photos into a cart.</p>
+      <div class="seg" role="radiogroup" aria-label="What the cart holds" id="fKind">
+        <label><input type="radio" name="fKind" value=""><span>App / game</span></label>
+        <label><input type="radio" name="fKind" value="tape"><span>Music</span></label>
+        <label><input type="radio" name="fKind" value="playlist"><span>Playlist</span></label>
+        <label><input type="radio" name="fKind" value="album"><span>Album</span></label>
+      </div>
+    </header>
+
+    <div class="body">
+      <fieldset class="block" id="trackSet" hidden>
+        <legend id="trackLegend">Tracks</legend>
+        <ol class="tracks" id="trackList"></ol>
+        <div class="pick">
+          <p class="hint" id="trackInfo"></p>
+          <button type="button" class="ghost" id="trackBtn">Add audio files…</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="block" id="srcSet">
+        <legend>App folder</legend>
+        <div class="pick">
+          <code class="path" id="srcPath">No folder chosen</code>
+          <button type="button" class="ghost" id="srcBtn">Choose…</button>
+        </div>
+        <p class="hint" id="srcInfo">Choose the folder your app build writes, for example <code>dist</code>.</p>
+      </fieldset>
+
+      <fieldset class="block cols" id="details" disabled>
+        <legend>Details</legend>
+        <label>Title<input id="fTitle" required autocomplete="off"></label>
+        <label><span>ID <span class="tip" title="Saves are kept per ID, so it never changes once the cart exists.">ⓘ</span></span><input id="fId" required autocomplete="off" spellcheck="false" pattern="[a-z0-9.\-]+"></label>
+        <label><span id="authorLbl">Author</span><input id="fAuthor" autocomplete="off"></label>
+        <label>Version<input id="fVersion" autocomplete="off" placeholder="1.0.0"></label>
+        <label class="game-only">Start page<select id="fEntry"></select></label>
+        <label class="game-only">Window size
+          <span class="size"><input id="fW" type="number" min="320" max="7680" step="10"> × <input id="fH" type="number" min="240" max="4320" step="10"></span>
+        </label>
+        <div class="wide controls game-only">
+          <span class="lbl">Controls <span class="tip" title="What the game can be fully played with. Touch screen marks the cart as mobile-ready: phones show it as playable.">ⓘ</span></span>
+          <span class="checks" id="fInput">
+            <label class="check"><input type="checkbox" value="keyboard">Keyboard</label>
+            <label class="check"><input type="checkbox" value="mouse">Mouse</label>
+            <label class="check"><input type="checkbox" value="touch">Touch screen</label>
+            <label class="check"><input type="checkbox" value="gamepad">Gamepad</label>
+          </span>
+        </div>
+        <label class="game-only">Phone orientation
+          <select id="fOrient">
+            <option value="">From window size</option>
+            <option value="landscape">Landscape</option>
+            <option value="portrait">Portrait</option>
+            <option value="any">Either (follows the phone)</option>
+          </select>
+        </label>
+        <label class="wide game-only">Network
+          <select id="fNet">
+            <option value="none">Offline: only the cart's own files (recommended)</option>
+            <option value="hosts">Allow specific hosts</option>
+            <option value="all">Allow any network access</option>
+          </select>
+        </label>
+        <label class="wide game-only" id="hostsRow" hidden>Allowed hosts, one per line
+          <textarea id="fHosts" rows="3" spellcheck="false" placeholder="https://cdn.example.com"></textarea>
+        </label>
+        <div class="warn wide game-only" id="netWarn" hidden>
+          <p id="netWarnText"></p>
+          <button type="button" class="ghost" id="netAllow">Allow them</button>
+        </div>
+        <label class="wide"><span>Lock <span class="tip" title="A locked cart's files are encrypted. With a password, it asks for it before it plays. With a key cart, it plays in any launcher that has that key cart in its library: one key cart can lock a whole series. The cover and the details above stay visible. Saves are not encrypted.">ⓘ</span></span>
+          <select id="fLock">
+            <option value="">Not locked: anyone can play</option>
+            <option value="password">With a password</option>
+            <optgroup label="With a key cart" id="fLockKeys"></optgroup>
+            <option value="new-key">New key cart…</option>
+          </select>
+          <span class="hint" id="lockHint"></span>
+        </label>
+        <label class="wide" id="passRow" hidden><span>Password</span>
+          <input id="fPass" type="password" autocomplete="new-password" spellcheck="false">
+          <span class="hint" id="passHint"></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="block cover-row" id="coverSet" disabled>
+        <legend>Cover image</legend>
+        <img id="coverImg" alt="" hidden>
+        <div class="cover-none" id="coverNone">Generated</div>
+        <div>
+          <p class="hint" id="coverInfo">The picture people see. The cart's media is carried inside it.</p>
+          <div class="btns">
+            <button type="button" class="ghost" id="coverBtn">Choose image…</button>
+            <button type="button" class="link" id="coverReset" hidden>Reset</button>
+          </div>
+        </div>
+        <div class="cover-picks" id="coverPicks" hidden>
+          <p class="hint">Found in the game folder</p>
+          <div class="thumbs" id="coverThumbs"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="block frame-row" id="frameSet" disabled>
+        <legend>Cartridge <span class="tip" title="The shell is drawn into the image, so the cart looks like a cartridge anywhere it is seen: an image viewer, a chat, a web page. The art inside is not painted over, so the shell can be changed on the next update.">ⓘ</span></legend>
+        <div class="frame-preview">
+          <img id="framePreview" alt="How the cart will look" hidden>
+        </div>
+        <div class="frame-opts">
+          <div class="seg" role="radiogroup" aria-label="Cartridge style" id="fStyle">
+            <label><input type="radio" name="fStyle" value="classic"><span>Classic</span></label>
+            <label><input type="radio" name="fStyle" value="pocket"><span>Pocket</span></label>
+            <label><input type="radio" name="fStyle" value="slim"><span>Slim</span></label>
+            <label><input type="radio" name="fStyle" value="cassette"><span>Cassette</span></label>
+            <label><input type="radio" name="fStyle" value="album"><span>Album</span></label>
+            <label><input type="radio" name="fStyle" value=""><span>None</span></label>
+          </div>
+          <p class="hint" id="frameHint"></p>
+          <div class="frame-more" id="frameMore">
+            <div class="swatches" id="fColor" role="radiogroup" aria-label="Shell colour">
+              <button type="button" class="auto" data-color="" title="A colour picked from the cart's ID, as the launcher does">Auto</button>
+              <button type="button" data-color="#3a3833" style="--c:#3a3833" title="Charcoal" aria-label="Charcoal"></button>
+              <button type="button" data-color="#d9cfb8" style="--c:#d9cfb8" title="Cream" aria-label="Cream"></button>
+              <button type="button" data-color="#8c2f2a" style="--c:#8c2f2a" title="Red" aria-label="Red"></button>
+              <button type="button" data-color="#c9962a" style="--c:#c9962a" title="Mustard" aria-label="Mustard"></button>
+              <button type="button" data-color="#3e6b3a" style="--c:#3e6b3a" title="Green" aria-label="Green"></button>
+              <button type="button" data-color="#2e4f8a" style="--c:#2e4f8a" title="Blue" aria-label="Blue"></button>
+              <button type="button" data-color="#5b3d7a" style="--c:#5b3d7a" title="Purple" aria-label="Purple"></button>
+              <label class="custom" title="Any colour"><input type="color" id="fColorPick" aria-label="Any colour"></label>
+            </div>
+            <span class="checks">
+              <label class="check"><input type="checkbox" id="fFrameTitle">Title on the shell</label>
+              <label class="check"><input type="checkbox" id="fFrameVersion">Version on the shell</label>
+              <label class="check" title="So whoever gets the cart can find a launcher to play it in"><input type="checkbox" id="fFrameLink">Where to play it</label>
+            </span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="block" id="outSet" disabled>
+        <legend id="outLegend">Save to</legend>
+        <div class="pick">
+          <code class="path" id="outPath"></code>
+          <button type="button" class="ghost" id="outBtn">Change…</button>
+        </div>
+        <label class="check" title="Reduces the cover, with its shell, to 256 colours: a smaller picture, with some banding in gradients. The game inside is not affected."><input type="checkbox" id="fPng8">Smaller cover (256 colours, PNG8)</label>
+        <label class="check" id="dlRow"><input type="checkbox" id="fDownload" checked>Also download the cart file</label>
+      </fieldset>
+    </div>
+
+    <footer>
+      <p class="status" id="packStatus" role="status"></p>
+      <button type="button" class="ghost" id="cancelBtn">Cancel</button>
+      <button type="button" class="ghost" id="packBtn" disabled>Pack</button>
+      <button type="button" id="packRunBtn" disabled>Pack &amp; Play</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="unlock">
+  <form method="dialog">
+    <header>
+      <h2 id="unlockTitle"></h2>
+      <p>This cart is locked. Type its password to play.</p>
+    </header>
+    <div class="body">
+      <label>Password<input id="unlockPass" type="password" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <footer>
+      <span class="status"></span>
+      <button type="button" class="ghost" id="unlockCancel">Cancel</button>
+      <button value="yes">Play</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="pinPad">
+  <form method="dialog">
+    <header>
+      <h2 id="pinTitle"></h2>
+      <p id="pinText"></p>
+    </header>
+    <div class="body">
+      <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+      <p class="pin-msg" id="pinMsg" role="alert"></p>
+      <div class="pin-keys" id="pinKeys">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="back" class="pin-fn" aria-label="Delete">⌫</button><button type="button" data-k="0">0</button><button id="pinOk" class="pin-fn ok" aria-label="Enter">OK</button>
+      </div>
+    </div>
+    <footer>
+      <span class="status"></span>
+      <button type="button" class="ghost" id="pinCancel">Cancel</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="addReg">
+  <form method="dialog" id="addRegForm">
+    <header>
+      <h2>Add a registry</h2>
+      <p>A registry is a collection of carts you can browse and install. Add only registries you trust: installing a cart runs its code.</p>
+    </header>
+    <div class="body">
+      <label>Address<input id="addRegInput" autocomplete="off" spellcheck="false" placeholder="owner/repo or https://example.com/index.json"></label>
+      <p class="hint">A GitHub repository (<code>owner/repo</code>, or <code>owner/repo@branch</code>) or the address of an <code>index.json</code>.</p>
+    </div>
+    <footer>
+      <span class="status" id="addRegStatus"></span>
+      <button type="button" class="ghost" id="addRegCancel">Cancel</button>
+      <button type="submit" id="addRegOk">Add registry</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="newKey">
+  <form method="dialog">
+    <header>
+      <h2>New key cart</h2>
+      <p>A key cart opens the carts locked to it, with no password. Give it to the people who should play them.</p>
+    </header>
+    <div class="body">
+      <label>Name<input id="newKeyName" autocomplete="off" spellcheck="false" placeholder="Season pass"></label>
+      <label>PIN (optional)<input id="newKeyPin" class="pin-input" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="4–6 digits, asked for each time the key is used"></label>
+      <label class="check"><input type="checkbox" id="newKeyDevice"> Pair with a device: it needs a code from your phone each time it is used</label>
+      <label class="check"><input type="checkbox" id="newKeyRotate" disabled> New device code after every use</label>
+      <p class="hint">Keep a copy of the key cart somewhere safe. Whoever has a copy can open every cart locked to it, and if it is lost it can't be made again.</p>
+    </div>
+    <footer>
+      <span class="status"></span>
+      <button type="button" class="ghost" id="newKeyCancel">Cancel</button>
+      <button value="yes">Make key cart</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="pairDev">
+  <form method="dialog">
+    <header>
+      <h2>Pair with a device</h2>
+      <p>Open the key device page on your phone (or any browser you keep), make it a key device, and copy its pairing code here. Nothing is sent anywhere: the code is all the key needs.</p>
+    </header>
+    <div class="body dev-body">
+      <figure class="qr" id="pairQR"></figure>
+      <div class="dev-fields">
+        <p class="hint">Scan to open the device page, or go to<br><a id="pairLink" target="_blank" rel="noopener"></a></p>
+        <label>Pairing code<textarea id="pairCode" rows="3" autocomplete="off" spellcheck="false" placeholder="55 characters, in groups of five"></textarea></label>
+        <label>Device name<input id="pairName" autocomplete="off" spellcheck="false" maxlength="40" placeholder="My phone"></label>
+      </div>
+    </div>
+    <footer>
+      <span class="status" id="pairStatus"></span>
+      <button type="button" class="ghost" id="pairCancel">Cancel</button>
+      <button value="yes">Pair</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="devUnlock">
+  <form method="dialog">
+    <header>
+      <h2 id="devTitle"></h2>
+      <p id="devText"></p>
+    </header>
+    <div class="body dev-body">
+      <figure class="qr" id="devQR"></figure>
+      <div class="dev-fields">
+        <p class="hint" id="devHow"></p>
+        <p class="dev-challenge"><code id="devChallenge"></code></p>
+        <label id="devPinRow">PIN<input id="devPin" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="4–6 digits"></label>
+        <label>Code from the device<input id="devCode" class="dev-code" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXXX XXXXX XXXXX XXXXX XXXXX"></label>
+      </div>
+    </div>
+    <footer>
+      <span class="status" id="devStatus" role="alert"></span>
+      <button type="button" class="ghost" id="devCancel">Cancel</button>
+      <button value="yes" id="devOk">Unlock</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="keyLock">
+  <form method="dialog">
+    <header>
+      <h2 id="lockTitle"></h2>
+      <p>Make the key looser or harder to use. Copies of the key cart made before this change keep their old lock.</p>
+    </header>
+    <div class="body">
+      <label>PIN<input id="lockPin" class="pin-input" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="4–6 digits, or empty for no PIN"></label>
+      <label>Device<select id="lockDevice">
+        <option value="">No device</option>
+        <option value="keep" id="lockKeep">Keep the paired device</option>
+        <option value="new">Pair with a device…</option>
+      </select></label>
+      <label class="check"><input type="checkbox" id="lockRotate"> New device code after every use</label>
+      <p class="hint" id="lockHint"></p>
+    </div>
+    <footer>
+      <span class="status" id="lockStatus"></span>
+      <button type="button" class="ghost" id="lockCancel">Cancel</button>
+      <button value="yes">Change lock</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="ask">
+  <form method="dialog">
+    <header>
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+    </header>
+    <footer>
+      <span class="status"></span>
+      <button class="ghost" value="no">Cancel</button>
+      <button value="yes" id="askOk">OK</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="alert"></div>
+</body>
+</html>
