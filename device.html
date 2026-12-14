@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15130f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Key device">
+  <link rel="manifest" href="./device.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Key device</title>
+  <script type="module" crossorigin src="./assets/device-CXcZ9pgY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="./assets/device-YpBLqY54.css">
+</head>
+<body>
+<main class="dev">
+  <header class="dev-head">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5"/><rect class="scr" x="16" y="8" width="16" height="27" rx="2"/><circle class="scr" cx="24" cy="40" r="2"/><path d="M21 17a3 3 0 1 1 3 3v6h3m-3-3h2" class="key"/></svg>
+    <div>
+      <p class="eyebrow">PNGCART / DEVICE</p>
+      <h1>Key device</h1>
+    </div>
+  </header>
+
+  <!-- No device yet. -->
+  <section class="card" id="setup" hidden>
+    <h2>Make this a key device</h2>
+    <p>Key carts paired with this device open only with a code it gives. It keeps a key that can't be copied out of it, not even by this page. Nothing is sent anywhere.</p>
+    <form id="setupForm" class="row">
+      <input id="setupName" autocomplete="off" spellcheck="false" placeholder="Name it, for example My phone" maxlength="40">
+      <button>Make key device</button>
+    </form>
+    <p class="warn" id="setupWarn"></p>
+    <p class="hint">If this device's data is cleared, or the device is lost, key carts paired with it can't be opened again. Keep an unpaired copy, somewhere safe, of any key you can't afford to lose. On an iPhone or iPad, add this page to the Home Screen first and use it from there: Safari can clear a page's data it hasn't seen for a while.</p>
+  </section>
+
+  <!-- The device. -->
+  <section class="card unlock" id="unlock" hidden>
+    <div id="ask">
+      <h2>Unlock a key</h2>
+      <p>The launcher shows a key's QR code when the key is used. Scan it, here or with the camera app, or type the key code under it.</p>
+      <div class="row">
+        <button type="button" id="scanBtn">Scan the QR code</button>
+      </div>
+      <div class="scan" id="scan" hidden>
+        <video id="video" playsinline muted></video>
+        <button type="button" class="ghost" id="scanStop">Stop</button>
+      </div>
+      <form id="typeForm" class="type">
+        <label for="typeCode">Or type the key code</label>
+        <textarea id="typeCode" rows="2" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXXX-XXXXX-…"></textarea>
+        <button class="ghost">Next</button>
+      </form>
+      <p class="msg" id="askMsg" role="alert"></p>
+    </div>
+
+    <div id="approve" hidden>
+      <h2 id="approveTitle"></h2>
+      <p id="approveText"></p>
+      <p class="warn" id="approveWarn" hidden></p>
+      <div class="row">
+        <button type="button" class="ghost" id="deny">Don't unlock</button>
+        <button type="button" id="allow">Unlock</button>
+      </div>
+    </div>
+
+    <div id="answer" hidden>
+      <h2>Type this code into the launcher</h2>
+      <p class="code big" id="answerCode"></p>
+      <div class="row">
+        <button type="button" class="ghost" id="copyAnswer">Copy</button>
+        <button type="button" class="ghost" id="done">Done</button>
+      </div>
+      <p class="hint" id="answerHint"></p>
+    </div>
+  </section>
+
+  <section class="card" id="me" hidden>
+    <h2>Pair a key with this device</h2>
+    <p>In the launcher's key vault, choose to pair a key with a device, and give it this pairing code.</p>
+    <p class="code" id="pairCode"></p>
+    <div class="row">
+      <button type="button" class="ghost" id="copyPair">Copy pairing code</button>
+    </div>
+    <dl class="facts">
+      <dt>Device</dt><dd id="meName"></dd>
+      <dt>Device id</dt><dd><code id="meId"></code></dd>
+      <dt>Storage</dt><dd id="meStore"></dd>
+    </dl>
+  </section>
+
+  <section class="card" id="log" hidden>
+    <h2>Unlocked here</h2>
+    <ol id="logList"></ol>
+  </section>
+
+  <section class="card danger" id="reset" hidden>
+    <details>
+      <summary>Remove this key device</summary>
+      <p>Its key is deleted. Every key cart paired only with it can't be opened again, on any launcher. This can't be undone.</p>
+      <button type="button" class="ghost danger" id="resetBtn">Delete this device's key</button>
+    </details>
+  </section>
+</main>
+</body>
+</html>
