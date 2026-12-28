@@ -5,5 +5,6 @@
   {"id": "anime", "name": "Anime shorts", "description": "Animated story carts."},
   {"id": "music", "name": "Music", "description": "Tapes and albums."},
   {"id": "tools", "name": "Tools", "description": "Utilities and toys."},
+  {"id": "dlc", "name": "DLC", "description": "Expansion packs for games."},
   {"id": "other", "name": "Other", "description": "Everything else."}
 ]

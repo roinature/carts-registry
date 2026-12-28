@@ -36,6 +36,11 @@
       "description": "Utilities and toys."
     },
     {
+      "id": "dlc",
+      "name": "DLC",
+      "description": "Expansion packs for games."
+    },
+    {
       "id": "other",
       "name": "Other",
       "description": "Everything else."
@@ -58,7 +63,7 @@
       "locked": false,
       "size": 1878767,
       "sha256": "4df65970db45322a5307ae9a014a5c468bf3b362c86569848c096a40746835e7",
-      "path": "carts/before-the-star-goes-out/before-the-star-goes-out.cart.png"
+      "path": "carts/anime/before-the-star-goes-out/before-the-star-goes-out.cart.png"
     },
     {
       "id": "bible-kjv",
@@ -76,7 +81,7 @@
       "locked": false,
       "size": 3334341,
       "sha256": "b2b807af6d9bdf2cd911cee9430fd2ccaed963edb30f6b6430a8dea097389977",
-      "path": "carts/bible-kjv/bible-kjv.cart.png"
+      "path": "carts/books/bible-kjv/bible-kjv.cart.png"
     },
     {
       "id": "cayley",
@@ -96,7 +101,7 @@
       "locked": false,
       "size": 2412535,
       "sha256": "720e3551c641b30d5eb9d212e39fb0659d952bc80206425c0a86e5587dbca66a",
-      "path": "carts/cayley/cayley.cart.png"
+      "path": "carts/games/cayley/cayley.cart.png"
     },
     {
       "id": "drug-lord-tycoon",
@@ -114,7 +119,7 @@
       "locked": false,
       "size": 3488666,
       "sha256": "348b07bce638e8812fac75ccca6299a30f3bac2892a8ef6833ee34eaf1e520f6",
-      "path": "carts/drug-lord-tycoon/drug-lord-tycoon.cart.png"
+      "path": "carts/games/drug-lord-tycoon/drug-lord-tycoon.cart.png"
     },
     {
       "id": "lantern-drift",
@@ -132,7 +137,7 @@
       "locked": false,
       "size": 180786,
       "sha256": "5fbae9e94d38760757f5d5d90fb90693380fc7ad9399ae07f58eea2d1f2d0c7b",
-      "path": "carts/lantern-drift/lantern-drift.cart.png"
+      "path": "carts/games/lantern-drift/lantern-drift.cart.png"
     },
     {
       "id": "paper-theatre",
@@ -150,7 +155,7 @@
       "locked": false,
       "size": 2104367,
       "sha256": "794919aa2a31712e9d86a30c1e273d56e5a4cee9b17ffa0a79219909218d0151",
-      "path": "carts/paper-theatre/paper-theatre.cart.png"
+      "path": "carts/plays/paper-theatre/paper-theatre.cart.png"
     },
     {
       "id": "paper-theatre-hamlet",
@@ -168,7 +173,7 @@
       "locked": false,
       "size": 2371769,
       "sha256": "c5b781eed6d34de433c351bdb7fa6e771319d23d027d57dc299544eae6040893",
-      "path": "carts/paper-theatre-hamlet/paper-theatre-hamlet.cart.png"
+      "path": "carts/plays/paper-theatre-hamlet/paper-theatre-hamlet.cart.png"
     },
     {
       "id": "paper-theatre-macbeth",
@@ -186,7 +191,7 @@
       "locked": false,
       "size": 2324031,
       "sha256": "e94f91b275bed15cb0cac5ca97fbd5ca66e2c9d092affda6e958e15b28f7852d",
-      "path": "carts/paper-theatre-macbeth/paper-theatre-macbeth.cart.png"
+      "path": "carts/plays/paper-theatre-macbeth/paper-theatre-macbeth.cart.png"
     },
     {
       "id": "quran-reader",
@@ -204,7 +209,7 @@
       "locked": false,
       "size": 1280411,
       "sha256": "e1645140f2ea82960b6fef12f22ea10f8c6689cd10834b0a07ca65f1bf28b604",
-      "path": "carts/quran-reader/quran-reader.cart.png"
+      "path": "carts/books/quran-reader/quran-reader.cart.png"
     },
     {
       "id": "rollercoaster",
@@ -223,7 +228,7 @@
       "locked": false,
       "size": 1911593,
       "sha256": "5cfca413169e79f28da6f16e876dd07d041cec949171bd0564a90a03530f279a",
-      "path": "carts/rollercoaster/rollercoaster.cart.png"
+      "path": "carts/games/rollercoaster/rollercoaster.cart.png"
     },
     {
       "id": "seashell-palms",
@@ -243,7 +248,7 @@
       "locked": false,
       "size": 114912,
       "sha256": "6a1572750bcf357899e359c2ac84df3f4601a63272c84c800f57092872a1da4c",
-      "path": "carts/seashell-palms/seashell-palms.cart.png"
+      "path": "carts/games/seashell-palms/seashell-palms.cart.png"
     },
     {
       "id": "steel-duel",
@@ -261,7 +266,7 @@
       "locked": false,
       "size": 79635,
       "sha256": "3851dc2b2d149aeaaf4164ed1ed16913a64fefb5bec64900f49cf897a4ade98d",
-      "path": "carts/steel-duel/steel-duel.cart.png"
+      "path": "carts/games/steel-duel/steel-duel.cart.png"
     },
     {
       "id": "the-cube",
@@ -280,7 +285,7 @@
       "locked": false,
       "size": 324372,
       "sha256": "42c6108c4ded5330a23b9c3a0b6b907438c5f937ffcaf187de781b9272e628da",
-      "path": "carts/the-cube/the-cube.cart.png"
+      "path": "carts/games/the-cube/the-cube.cart.png"
     },
     {
       "id": "underfoot",
@@ -299,7 +304,7 @@
       "locked": false,
       "size": 2773304,
       "sha256": "c1cbb2631280d3dc4ac0a1c7d508c4e4a3bc1073dce4c187cd0b0d471c4fbb26",
-      "path": "carts/underfoot/underfoot.cart.png"
+      "path": "carts/games/underfoot/underfoot.cart.png"
     },
     {
       "id": "void-raiders",
@@ -318,7 +323,7 @@
       "locked": false,
       "size": 105514,
       "sha256": "7d88c6bdd4b4c87746c91cc77f95d8d219be0851fc158e0e2e2e2512ffbf0f7b",
-      "path": "carts/void-raiders/void-raiders.cart.png"
+      "path": "carts/games/void-raiders/void-raiders.cart.png"
     },
     {
       "id": "what-the-dust-keeps",
@@ -336,7 +341,7 @@
       "locked": false,
       "size": 580374,
       "sha256": "84dad7329d871e7000f86c81d59f1d541c1c54ead05ba1fd3720c9c8b41c9a03",
-      "path": "carts/what-the-dust-keeps/what-the-dust-keeps.cart.png"
+      "path": "carts/games/what-the-dust-keeps/what-the-dust-keeps.cart.png"
     }
   ]
 }
